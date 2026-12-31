@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#05130f">
+<meta name="robots" content="noindex">
+<meta name="description" content="صفحة هدية رقمية للسنة الجديدة — ظرف باسم اللي بتحبه، ورسالة مكتوبة بإيدك.">
+<title>رسالة السنة الجديدة</title>
+
+<!-- ============================================================
+     CONFIG — من هنا بس
+     ============================================================ -->
+<script>
+const CONFIG = {
+  year: 2027,
+
+  // لو اللينك مفيهوش ?to= أو ?from=
+  defaultTo:   { ar: "حبيبي",    en: "my love" },
+  defaultFrom: { ar: "من قلبي",  en: "from my heart" },
+
+  letter: {
+    ar: [
+      "عام جديد واحنا مع بعض ويارب ديما مع بعض يا حبيبي",
+      "سنة كاملة عدّت، وكل حاجة فيها كانت أخف لأنك كنت موجود. الحلو ما كانش هيكمل من غيرك، والوحش عدّى وأنا مطمّن إن في حد مستنيني في الآخر.",
+      "مش طالب من السنة الجديدة حاجة كبيرة. نفسي في أيام هادية، وضحكة منك على حاجة تافهة، وقعدة من غير ما حد يستعجلنا، وإننا نفضل إيد في إيد زي ما احنا.",
+      "ربنا يخليك ليّا، ويبعد عننا الزعل، ويخليها سنة خير ورضا علينا احنا الاتنين. وكل سنة وأنت أقرب حد لقلبي."
+    ],
+    en: [
+      "A new year, and we're still together, and I hope we always will be, my love.",
+      "A whole year went by, and everything in it felt lighter because you were there. The good days were only good because I had you to tell, and the hard ones passed faster knowing you were waiting at the end of them.",
+      "I'm not asking the new year for anything big. Quiet days, a laugh at something silly, a table we're not in a hurry to leave, and the two of us exactly as we are.",
+      "May God keep you for me and keep sadness away from us, and make it a year of goodness for both of us. Happy New Year, and every year, you are the closest one to my heart."
+    ]
+  }
+};
+</script>
+<!-- ============================================================ -->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500;700&family=Cormorant+Garamond:wght@300;400;500&family=Almarai:wght@300;400;700&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --bg:#05170f;
+    --bg-2:#0a2a1e;
+    --panel:#0a231b;
+    --panel-2:#0d2a20;
+    --gold:#d8b877;
+    --gold-2:#f0dfb8;
+    --gold-3:#a98b52;
+    --ivory:#f4efe3;
+    --muted:rgba(238,230,214,.60);
+    --muted-2:rgba(238,230,214,.46);
+    --rule:rgba(216,184,119,.26);
+    --shadow:0 30px 70px -30px rgba(0,0,0,.85);
+    --serif-ar:"Noto Naskh Arabic","Segoe UI",serif;
+    --serif-lt:"Cormorant Garamond","Times New Roman",serif;
+    --sans:"Almarai",system-ui,-apple-system,"Segoe UI",sans-serif;
+  }
+
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ivory);
+    font-family:var(--sans);
+    overflow:hidden;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+
+  /* ---------- backdrop: deep green, one warm glow, no noise ---------- */
+  .bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+  .bg::before{
+    content:"";position:absolute;inset:-20%;
+    background:
+      radial-gradient(62% 46% at 50% 6%, rgba(216,184,119,.14), transparent 70%),
+      radial-gradient(85% 65% at 50% 112%, rgba(24,96,72,.62), transparent 74%),
+      linear-gradient(180deg,#071d15 0%,#05170f 48%,#04120d 100%);
+  }
+  .bg::after{
+    content:"";position:absolute;inset:0;
+    background:radial-gradient(120% 90% at 50% 50%, transparent 45%, rgba(0,0,0,.55) 100%);
+  }
+  .glow{
+    position:absolute;left:50%;top:-8%;width:min(120vw,720px);aspect-ratio:1;
+    transform:translateX(-50%);
+    background:radial-gradient(circle, rgba(216,184,119,.10), transparent 62%);
+    animation:breathe 14s ease-in-out infinite;
+  }
+  @keyframes breathe{0%,100%{opacity:.55;transform:translateX(-50%) scale(1)}50%{opacity:.95;transform:translateX(-50%) scale(1.08)}}
+
+  /* ---------- opening veil ---------- */
+  #veil{
+    position:fixed;inset:0;z-index:60;
+    display:grid;place-items:center;
+    background:linear-gradient(180deg,#03100c,#05150f);
+    transition:opacity .9s ease, visibility .9s;
+  }
+  #veil .mark{
+    display:flex;flex-direction:column;align-items:center;gap:18px;
+    opacity:0;transform:translateY(8px);
+    animation:markIn 1s ease .18s forwards;
+  }
+  #veil .rule{
+    width:0;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);
+    animation:ruleIn 1.15s cubic-bezier(.6,0,.2,1) .1s forwards;
+  }
+  #veil .yr{
+    font-family:var(--serif-lt);
+    font-weight:300;font-size:clamp(30px,9vw,44px);
+    letter-spacing:.42em;text-indent:.42em;
+    color:var(--gold-2);
+  }
+  #veil .sub{
+    font-family:var(--sans);font-weight:300;
+    font-size:11px;letter-spacing:.34em;text-indent:.34em;
+    text-transform:uppercase;color:var(--muted-2);
+  }
+  @keyframes markIn{to{opacity:1;transform:none}}
+  @keyframes ruleIn{to{width:min(58vw,240px)}}
+  body.ready #veil{opacity:0;visibility:hidden}
+
+  /* ---------- stage ---------- */
+  #stage{
+    position:relative;z-index:1;
+    min-height:100svh;
+    display:grid;place-items:center;
+    padding:clamp(18px,5vw,40px);
+  }
+  .scene{
+    position:absolute;inset:0;
+    display:grid;place-items:center;
+    padding:clamp(18px,5vw,40px);
+    opacity:0;visibility:hidden;
+    transition:opacity .7s ease, visibility .7s;
+  }
+  .scene.on{opacity:1;visibility:visible}
+
+  /* ---------- language toggle ---------- */
+  .lang{
+    position:fixed;z-index:40;
+    top:calc(14px + env(safe-area-inset-top));inset-inline-end:16px;
+    appearance:none;cursor:pointer;
+    background:transparent;color:var(--muted);
+    border:1px solid var(--rule);border-radius:999px;
+    padding:7px 14px;
+    font-family:var(--sans);font-weight:400;font-size:11px;
+    letter-spacing:.18em;text-transform:uppercase;
+    transition:color .3s,border-color .3s,background .3s;
+  }
+  .lang:hover,.lang:focus-visible{color:var(--gold-2);border-color:rgba(216,184,119,.5);outline:none}
+  .lang:active{background:rgba(216,184,119,.08)}
+
+  /* ---------- envelope ---------- */
+  .env-wrap{
+    width:min(88vw,430px);
+    display:flex;flex-direction:column;align-items:center;gap:clamp(20px,5vw,30px);
+  }
+  .eyebrow{
+    font-family:var(--sans);font-weight:300;
+    font-size:10.5px;letter-spacing:.32em;text-indent:.32em;
+    text-transform:uppercase;color:rgba(238,230,214,.52);
+    text-align:center;
+  }
+  .env{
+    position:relative;
+    width:100%;aspect-ratio:1.44;
+    border-radius:12px;
+    background:
+      linear-gradient(158deg,#0e2e23 0%,#0a231b 46%,#071b15 100%);
+    border:1px solid rgba(216,184,119,.38);
+    box-shadow:var(--shadow), inset 0 1px 0 rgba(255,255,255,.06);
+    cursor:pointer;
+    transform:translateY(0);
+    transition:transform .5s cubic-bezier(.2,.7,.2,1), box-shadow .5s;
+    overflow:hidden;
+    isolation:isolate;
+  }
+  .env .frame{
+    position:absolute;inset:7px;z-index:6;pointer-events:none;
+    border:1px solid rgba(216,184,119,.16);border-radius:7px;
+  }
+  .env::before{ /* flap */
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(180deg,#17493a 0%,#113a2c 55%,#0d2c22 100%);
+    clip-path:polygon(0 0,100% 0,50% 64%);
+    transform-origin:top center;
+    transform:rotateX(0deg);
+    transition:transform .85s cubic-bezier(.6,.02,.2,1);
+    z-index:3;
+    border-bottom:1px solid rgba(216,184,119,.22);
+  }
+  .env::after{ /* lower fold lines */
+    content:"";position:absolute;inset:0;z-index:2;pointer-events:none;
+    background:
+      linear-gradient(to top right, transparent calc(50% - 1px), rgba(216,184,119,.14) 50%, transparent calc(50% + 1px)),
+      linear-gradient(to top left,  transparent calc(50% - 1px), rgba(216,184,119,.14) 50%, transparent calc(50% + 1px));
+    opacity:.85;
+  }
+  .env:hover{transform:translateY(-3px)}
+  .env:active{transform:translateY(0) scale(.995)}
+  .env:focus-visible{outline:1px solid rgba(216,184,119,.7);outline-offset:4px}
+  body.opening .env::before{transform:rotateX(-172deg)}
+
+  .env-front{
+    position:absolute;inset:0;z-index:5;
+    display:flex;flex-direction:column;align-items:center;justify-content:flex-end;
+    padding:0 18px clamp(16px,4.4vw,26px);
+    text-align:center;
+    pointer-events:none;
+  }
+  .env-to{
+    font-family:var(--sans);font-weight:300;
+    font-size:10px;letter-spacing:.3em;text-indent:.3em;
+    text-transform:uppercase;color:var(--muted-2);
+    margin-bottom:7px;
+  }
+  .env-name{
+    font-family:var(--serif-ar);
+    font-size:clamp(22px,6.4vw,30px);
+    line-height:1.35;color:var(--gold-2);
+    max-width:100%;
+    overflow:visible;white-space:nowrap;
+    padding:0 0 .16em;
+    border-bottom:1px solid transparent;
+  }
+  html[dir="ltr"] .env-name{font-family:var(--serif-lt);font-weight:400;letter-spacing:.02em}
+
+  /* wax seal */
+  .seal{
+    position:absolute;z-index:7;left:50%;top:40%;
+    width:clamp(62px,17vw,78px);aspect-ratio:1;
+    transform:translate(-50%,-50%);
+    border-radius:50%;
+    display:grid;place-items:center;
+    background:
+      radial-gradient(circle at 34% 28%, #f2dfb2 0%, #d8b877 34%, #b18f52 62%, #8a6d3c 100%);
+    box-shadow:
+      0 10px 22px -8px rgba(0,0,0,.75),
+      inset 0 1px 2px rgba(255,255,255,.55),
+      inset 0 -3px 8px rgba(90,66,26,.55);
+    transition:opacity .4s ease, transform .5s ease;
+  }
+  .seal::before{
+    content:"";position:absolute;inset:6px;border-radius:50%;
+    border:1px solid rgba(90,66,26,.42);
+  }
+  .seal span{
+    font-family:var(--serif-lt);font-weight:500;
+    font-size:clamp(13px,3.4vw,16px);
+    letter-spacing:.06em;color:#4a3512;
+    text-shadow:0 1px 0 rgba(255,255,255,.28);
+  }
+  body.opening .seal{opacity:0;transform:translate(-50%,-50%) scale(.85)}
+
+  .open-btn{
+    appearance:none;cursor:pointer;
+    background:transparent;border:0;padding:6px 2px;
+    color:var(--ivory);
+    font-family:var(--sans);font-weight:300;
+    font-size:12.5px;letter-spacing:.22em;text-indent:.22em;
+    text-transform:uppercase;
+    display:flex;flex-direction:column;align-items:center;gap:10px;
+    transition:color .3s;
+  }
+  .open-btn:hover{color:var(--gold-2)}
+  .open-btn i{
+    display:block;width:26px;height:1px;background:var(--gold);
+    opacity:.35;animation:pulse 2.6s ease-in-out infinite;
+  }
+  @keyframes pulse{0%,100%{opacity:.22;width:22px}50%{opacity:.85;width:40px}}
+
+  /* ---------- letter ---------- */
+  .letter-scene{align-items:start;overflow-y:auto;padding-top:clamp(46px,11vw,70px);padding-bottom:clamp(30px,8vw,60px)}
+  .card{
+    position:relative;
+    width:min(92vw,520px);
+    border-radius:14px;
+    padding:clamp(26px,6.6vw,44px) clamp(20px,5.6vw,40px) clamp(24px,6vw,38px);
+    background:
+      linear-gradient(168deg, rgba(15,44,34,.96) 0%, rgba(9,32,24,.97) 55%, rgba(6,24,18,.98) 100%);
+    border:1px solid rgba(216,184,119,.30);
+    box-shadow:var(--shadow), inset 0 1px 0 rgba(255,255,255,.05);
+    transform:translateY(14px) scale(.985);
+    opacity:0;
+    transition:transform .8s cubic-bezier(.2,.75,.2,1), opacity .8s ease;
+  }
+  .card.in{transform:none;opacity:1}
+  .card::before{ /* top gold hairline */
+    content:"";position:absolute;top:0;inset-inline:0;height:1px;
+    background:linear-gradient(90deg,transparent,rgba(216,184,119,.75),transparent);
+    border-radius:14px 14px 0 0;
+  }
+
+  .card-head{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    margin-bottom:clamp(18px,4.6vw,26px);
+  }
+  .card-year{
+    font-family:var(--serif-lt);font-weight:300;
+    font-size:13px;letter-spacing:.34em;text-indent:.34em;
+    color:var(--gold);
+  }
+  .card-rule{flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--rule),transparent)}
+
+  .to-line{
+    font-family:var(--sans);font-weight:300;
+    font-size:9.5px;letter-spacing:.3em;text-indent:.3em;
+    text-transform:uppercase;color:var(--muted-2);
+    margin:0 0 8px;
+  }
+  .name{
+    font-family:var(--serif-ar);
+    font-size:clamp(28px,8vw,40px);
+    line-height:1.25;margin:0 0 clamp(18px,4.4vw,24px);
+    color:var(--gold-2);
+  }
+  html[dir="ltr"] .name{font-family:var(--serif-lt);font-weight:400}
+
+  .body p{
+    font-family:var(--serif-ar);
+    font-size:clamp(16.5px,4.5vw,18.5px);
+    line-height:2.05;
+    margin:0 0 1.05em;
+    color:rgba(244,239,227,.94);
+  }
+  html[dir="ltr"] .body p{
+    font-family:var(--serif-lt);
+    font-size:clamp(17px,4.6vw,19.5px);
+    line-height:1.75;
+  }
+  .body p:first-child{
+    color:var(--gold-2);
+    font-size:clamp(18px,5vw,21px);
+    line-height:1.95;
+    padding-bottom:1.05em;
+    margin-bottom:1.15em;
+    border-bottom:1px solid rgba(216,184,119,.16);
+  }
+  html[dir="ltr"] .body p:first-child{font-size:clamp(18.5px,5vw,21px);line-height:1.6}
+  .body p:last-child{margin-bottom:0}
+
+  /* closing photo — used exactly as sent, no crop, no overlay */
+  .closing-photo{
+    margin:clamp(26px,6.4vw,34px) auto clamp(4px,1.6vw,10px);
+    width:min(100%,300px);
+    display:flex;justify-content:center;
+  }
+  .closing-photo .frame{
+    width:100%;
+    border-radius:14px;
+    overflow:hidden;
+    background:rgba(255,255,255,.03);
+    border:1px solid rgba(216,184,119,.20);
+    box-shadow:0 22px 46px -24px rgba(0,0,0,.9), 0 2px 0 rgba(255,255,255,.04) inset;
+  }
+  .closing-photo img{
+    display:block;width:100%;height:auto;   /* full frame, never cropped, never letterboxed */
+  }
+
+  .sign{
+    margin:clamp(22px,5.4vw,30px) 0 0;
+    display:flex;flex-direction:column;align-items:flex-start;gap:10px;
+  }
+  .sign .rule{width:44px;height:1px;background:rgba(216,184,119,.5)}
+  .sign .who{
+    font-family:var(--serif-ar);
+    font-size:clamp(17px,4.6vw,19px);
+    color:var(--gold-2);
+  }
+  html[dir="ltr"] .sign .who{font-family:var(--serif-lt);font-style:italic;font-size:clamp(18px,4.8vw,20px)}
+  html[dir="ltr"] .sign{align-items:flex-start}
+  html[dir="ltr"] .sign .rule{margin:0}
+
+  /* countdown */
+  .count{
+    margin-top:clamp(26px,6.4vw,34px);
+    padding-top:clamp(18px,4.6vw,22px);
+    border-top:1px solid rgba(216,184,119,.16);
+    text-align:center;
+  }
+  .count .lbl{
+    font-family:var(--sans);font-weight:300;
+    font-size:9.5px;letter-spacing:.28em;text-indent:.28em;
+    text-transform:uppercase;color:var(--muted-2);
+    margin:0 0 12px;
+  }
+  .nums{display:flex;align-items:baseline;justify-content:center;gap:clamp(10px,3.4vw,18px)}
+  .unit{display:flex;align-items:baseline;gap:5px}
+  .unit b{
+    font-family:var(--serif-lt);font-weight:300;
+    font-size:clamp(21px,6vw,26px);
+    letter-spacing:.04em;color:var(--gold-2);
+    font-variant-numeric:tabular-nums;
+  }
+  .unit i{
+    font-style:normal;font-family:var(--sans);font-weight:300;
+    font-size:9.5px;letter-spacing:.16em;color:var(--muted-2);
+  }
+  .sep{width:1px;height:14px;background:rgba(216,184,119,.22);align-self:center}
+  .done{
+    font-family:var(--serif-ar);font-size:clamp(16px,4.4vw,18px);
+    color:var(--gold-2);margin:0;
+  }
+  html[dir="ltr"] .done{font-family:var(--serif-lt);font-style:italic}
+
+  .foot{
+    margin:clamp(18px,4.4vw,22px) 0 0;
+    font-family:var(--sans);font-weight:300;
+    font-size:9.5px;letter-spacing:.24em;text-indent:.24em;
+    text-transform:uppercase;color:rgba(238,230,214,.22);
+    text-align:center;
+  }
+
+  /* Arabic keeps its joins: no Latin tracking on Arabic strings */
+  html[dir="rtl"] #veil .sub,
+  html[dir="rtl"] .eyebrow,
+  html[dir="rtl"] .env-to,
+  html[dir="rtl"] .to-line,
+  html[dir="rtl"] .open-btn,
+  html[dir="rtl"] .count .lbl,
+  html[dir="rtl"] .unit i,
+  html[dir="rtl"] .foot,
+  html[dir="rtl"] .lang{letter-spacing:0;text-indent:0}
+
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+    #veil{display:none}
+    body.ready #veil{display:none}
+  }
+</style>
+</head>
+<body>
+
+<div class="bg" aria-hidden="true"><div class="glow"></div></div>
+
+<div id="veil" aria-hidden="true">
+  <div class="mark">
+    <div class="rule"></div>
+    <div class="yr">2027</div>
+    <div class="sub" id="veilSub">رسالة السنة الجديدة</div>
+    <div class="rule"></div>
+  </div>
+</div>
+
+<button class="lang" id="langBtn" type="button" aria-label="Change language">EN</button>
+
+<main id="stage">
+
+  <!-- ENVELOPE -->
+  <section class="scene on" id="sceneEnv" aria-label="ظرف مقفول">
+    <div class="env-wrap">
+      <p class="eyebrow" id="envHint">هدية السنة الجديدة</p>
+
+      <div class="env" id="env" role="button" tabindex="0" aria-label="اضغط لتفتح الظرف">
+        <span class="frame" aria-hidden="true"></span>
+        <div class="seal" aria-hidden="true"><span>2027</span></div>
+        <div class="env-front">
+          <div class="env-to" id="envToLbl">إلى</div>
+          <div class="env-name" id="envName">—</div>
+        </div>
+      </div>
+
+      <button class="open-btn" id="openBtn" type="button">
+        <span id="openTxt">اضغط لتفتح</span>
+        <i aria-hidden="true"></i>
+      </button>
+    </div>
+  </section>
+
+  <!-- LETTER -->
+  <section class="scene letter-scene" id="sceneLetter" aria-label="الرسالة">
+    <article class="card" id="card">
+      <div class="card-head">
+        <span class="card-year" id="cardYear">2027</span>
+        <span class="card-rule" aria-hidden="true"></span>
+      </div>
+
+      <p class="to-line" id="toLine">إلى</p>
+      <h1 class="name" id="letterName">—</h1>
+
+      <div class="body" id="letterBody"></div>
+
+      <figure class="closing-photo" id="closingPhoto">
+        <span class="frame"><img src="photo.jpg" alt="" width="720" height="1280" loading="lazy" decoding="async"></span>
+      </figure>
+
+      <div class="sign">
+        <span class="rule" aria-hidden="true"></span>
+        <span class="who" id="signature"></span>
+      </div>
+
+      <div class="count" id="count">
+        <p class="lbl" id="countLbl">باقي على السنة الجديدة</p>
+        <div class="nums" id="nums">
+          <div class="unit"><b id="h">00</b><i id="lh">ساعة</i></div>
+          <span class="sep" aria-hidden="true"></span>
+          <div class="unit"><b id="m">00</b><i id="lm">دقيقة</i></div>
+          <span class="sep" aria-hidden="true"></span>
+          <div class="unit"><b id="s">00</b><i id="ls">ثانية</i></div>
+        </div>
+      </div>
+
+      <p class="foot" id="foot">2027</p>
+    </article>
+  </section>
+
+</main>
+
+<script>
+(function(){
+  "use strict";
+
+  var UI = {
+    ar: {
+      dir:"rtl", lang:"ar", toggle:"EN",
+      hint:"هدية السنة الجديدة", to:"إلى", open:"اضغط لتفتح",
+      count:"باقي على السنة الجديدة",
+      h:"ساعة", m:"دقيقة", s:"ثانية",
+      done:"كل سنة وأنت بخير",
+      veil:"رسالة السنة الجديدة"
+    },
+    en: {
+      dir:"ltr", lang:"en", toggle:"عربي",
+      hint:"A New Year gift", to:"To", open:"Tap to open",
+      count:"Time left in the year",
+      h:"hours", m:"min", s:"sec",
+      done:"Happy New Year",
+      veil:"A New Year letter"
+    }
+  };
+
+  /* ---------- link params ---------- */
+  function param(name){
+    var m = new RegExp("[?&]"+name+"=([^&#]*)").exec(location.search);
+    if(!m) return "";
+    var v = m[1].replace(/\+/g," ");
+    try{ v = decodeURIComponent(v); }catch(e){}
+    return v.replace(/[<>]/g,"").trim().slice(0,42);
+  }
+
+  var toParam   = param("to");
+  var fromParam = param("from");
+  var langParam = (param("lang") || "").toLowerCase();
+
+  var state = {
+    lang: (langParam === "en" || langParam === "ar") ? langParam : "ar",
+    to:   toParam   ? { ar: toParam,   en: toParam }   : CONFIG.defaultTo,
+    from: fromParam ? { ar: fromParam, en: fromParam } : CONFIG.defaultFrom,
+    opened: false
+  };
+
+  var $ = function(id){ return document.getElementById(id); };
+
+  function fill(str){
+    return String(str)
+      .replace(/\{to\}/g, state.to[state.lang])
+      .replace(/\{from\}/g, state.from[state.lang]);
+  }
+
+  /* ---------- render ---------- */
+  function render(){
+    var t = UI[state.lang];
+    var html = document.documentElement;
+
+    html.setAttribute("lang", t.lang);
+    html.setAttribute("dir", t.dir);
+
+    $("veilSub").textContent   = t.veil;
+    $("envHint").textContent   = t.hint;
+    $("envToLbl").textContent  = t.to;
+    $("openTxt").textContent   = t.open;
+    $("toLine").textContent    = t.to;
+    $("countLbl").textContent  = t.count;
+    $("lh").textContent = t.h;
+    $("lm").textContent = t.m;
+    $("ls").textContent = t.s;
+    $("langBtn").textContent   = t.toggle;
+    $("cardYear").textContent  = CONFIG.year;
+    $("foot").textContent      = CONFIG.year;
+
+    $("envName").textContent    = state.to[state.lang];
+    $("letterName").textContent = state.to[state.lang];
+    $("signature").textContent  = state.from[state.lang];
+
+    var body = $("letterBody");
+    body.textContent = "";
+    CONFIG.letter[state.lang].forEach(function(line){
+      var p = document.createElement("p");
+      p.textContent = fill(line);
+      body.appendChild(p);
+    });
+
+    fitName($("envName"));
+    fitName($("letterName"));
+    tick();
+  }
+
+  function fitName(el){
+    el.style.fontSize = "";
+    var max = parseFloat(getComputedStyle(el).fontSize) || 30;
+    var min = Math.max(13, max * 0.55);
+    var avail = (el.parentElement ? el.parentElement.clientWidth : el.clientWidth) - 4;
+    var size = max, guard = 0;
+    // measure the text itself, not the box, so padding can never cause a false overflow
+    while (size > min && guard < 40 && textWidth(el, size) > avail){
+      size -= 1;
+      guard++;
+    }
+    el.style.fontSize = size + "px";
+  }
+
+  var measurer = null;
+  function textWidth(el, size){
+    if (!measurer){
+      // fixed + clipped: measures text without ever widening the document (RTL-safe)
+      var box = document.createElement("div");
+      box.style.cssText = "position:fixed;left:0;top:0;width:0;height:0;overflow:hidden;pointer-events:none;contain:strict";
+      measurer = document.createElement("span");
+      measurer.style.whiteSpace = "nowrap";
+      measurer.style.display = "inline-block";
+      box.appendChild(measurer);
+      document.body.appendChild(box);
+    }
+    var cs = getComputedStyle(el);
+    measurer.style.fontFamily = cs.fontFamily;
+    measurer.style.fontWeight = cs.fontWeight;
+    measurer.style.fontStyle = cs.fontStyle;
+    measurer.style.fontSize = size + "px";
+    measurer.textContent = el.textContent;
+    return measurer.getBoundingClientRect().width;
+  }
+
+  /* ---------- countdown ---------- */
+  var target = new Date(CONFIG.year, 0, 1, 0, 0, 0, 0);
+  var nums = $("nums");
+  var countLbl = $("countLbl");
+
+  function pad(n){ return (n < 10 ? "0" : "") + n; }
+
+  function tick(){
+    var left = target.getTime() - Date.now();
+    if (left <= 0){
+      nums.style.display = "none";
+      countLbl.textContent = UI[state.lang].done;
+      return;
+    }
+    nums.style.display = "";
+    countLbl.textContent = UI[state.lang].count;
+    var s = Math.floor(left / 1000);
+    $("h").textContent = pad(Math.floor(s / 3600));
+    $("m").textContent = pad(Math.floor((s % 3600) / 60));
+    $("s").textContent = pad(s % 60);
+  }
+  setInterval(tick, 1000);
+
+  /* ---------- opening sequence ---------- */
+  var opened = false;
+
+  function finishOpen(){
+    if (opened) return;
+    opened = true;
+    state.opened = true;
+    $("sceneEnv").classList.remove("on");
+    $("sceneLetter").classList.add("on");
+    setTimeout(function(){ $("card").classList.add("in"); }, 40);
+    tick();
+  }
+
+  function openEnvelope(){
+    if (opened) return;
+    document.body.classList.add("opening");
+    setTimeout(finishOpen, 620);
+  }
+
+  $("env").addEventListener("click", openEnvelope);
+  $("openBtn").addEventListener("click", openEnvelope);
+  $("env").addEventListener("keydown", function(e){
+    if (e.key === "Enter" || e.key === " " || e.key === "Spacebar"){ e.preventDefault(); openEnvelope(); }
+  });
+
+  /* ---------- language ---------- */
+  $("langBtn").addEventListener("click", function(){
+    state.lang = (state.lang === "ar") ? "en" : "ar";
+    render();
+  });
+
+  /* ---------- boot ---------- */
+  render();
+
+  var veilDone = false;
+  function reveal(){
+    if (veilDone) return;
+    veilDone = true;
+    document.body.classList.add("ready");
+  }
+  // short, elegant: ~1.9s, skippable with a tap
+  setTimeout(reveal, 1900);
+  document.addEventListener("click", reveal, { once:true });
+  document.addEventListener("keydown", reveal, { once:true });
+
+  window.addEventListener("resize", function(){
+    fitName($("envName"));
+    fitName($("letterName"));
+  });
+
+  // ?open=1 jumps straight to the letter (handy for previews)
+  if (/[?&]open=1/.test(location.search)){
+    reveal();
+    setTimeout(finishOpen, 120);
+  }
+})();
+</script>
+</body>
+</html>
