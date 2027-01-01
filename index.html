@@ -345,24 +345,6 @@ const CONFIG = {
   html[dir="ltr"] .body p:first-child{font-size:clamp(18.5px,5vw,21px);line-height:1.6}
   .body p:last-child{margin-bottom:0}
 
-  /* closing photo — used exactly as sent, no crop, no overlay */
-  .closing-photo{
-    margin:clamp(26px,6.4vw,34px) auto clamp(4px,1.6vw,10px);
-    width:min(100%,300px);
-    display:flex;justify-content:center;
-  }
-  .closing-photo .frame{
-    width:100%;
-    border-radius:14px;
-    overflow:hidden;
-    background:rgba(255,255,255,.03);
-    border:1px solid rgba(216,184,119,.20);
-    box-shadow:0 22px 46px -24px rgba(0,0,0,.9), 0 2px 0 rgba(255,255,255,.04) inset;
-  }
-  .closing-photo img{
-    display:block;width:100%;height:auto;   /* full frame, never cropped, never letterboxed */
-  }
-
   .sign{
     margin:clamp(22px,5.4vw,30px) 0 0;
     display:flex;flex-direction:column;align-items:flex-start;gap:10px;
@@ -486,9 +468,6 @@ const CONFIG = {
 
       <div class="body" id="letterBody"></div>
 
-      <figure class="closing-photo" id="closingPhoto">
-        <span class="frame"><img src="photo.jpg" alt="" width="720" height="1280" loading="lazy" decoding="async"></span>
-      </figure>
 
       <div class="sign">
         <span class="rule" aria-hidden="true"></span>
